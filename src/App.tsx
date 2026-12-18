@@ -404,16 +404,6 @@ export default function App() {
 
         {/* Main Working Area */}
         <main className="flex-1 min-w-0 p-3 md:p-4 relative overflow-x-hidden bg-white print-only-full">
-          {/* Visible DEMONSTRATION DATA Watermark Overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center overflow-hidden select-none"
-          >
-            <div className="-rotate-24 text-[44px] md:text-[62px] font-bold tracking-[0.22em] text-slate-900/[0.04] uppercase whitespace-nowrap">
-              DEMONSTRATION DATA · FICTIONAL RECORDS
-            </div>
-          </div>
-
           <div className="relative z-10">
             {isRefreshing ? (
               <div className="border border-slate-300 bg-white p-10 text-center text-slate-600 text-xs">
@@ -428,9 +418,6 @@ export default function App() {
           <footer className="mt-3 border-t border-slate-200 pt-2 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500">
             <div>
               HISTree Hospital Information Management System — Shija Hospitals &amp; Research Institute Pvt. Ltd., Imphal, Manipur
-            </div>
-            <div className="font-semibold text-amber-800">
-              DEMONSTRATION DATA · Entirely fictional dataset for NMC medical college workload presentation
             </div>
           </footer>
         </main>

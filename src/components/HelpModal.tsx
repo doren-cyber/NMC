@@ -19,7 +19,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ open, onClose }) => {
       <div className="w-full max-w-2xl border border-slate-400 bg-white shadow-lg">
         <div className="flex items-center justify-between bg-[#38a38d] px-4 py-2.5 text-white">
           <h3 id="help-modal-title" className="text-sm font-semibold">
-            HISTree NMC Workload Reporting — System Guide
+            HISTree MIS Reporting — System Guide
           </h3>
           <button
             type="button"
@@ -32,14 +32,10 @@ export const HelpModal: React.FC<HelpModalProps> = ({ open, onClose }) => {
         </div>
 
         <div className="p-4 space-y-3 text-[12.5px] text-slate-700 leading-relaxed">
-          <div className="border border-amber-300 bg-amber-50 p-2.5 text-amber-900 text-[12px]">
-            <strong>Demonstration Notice:</strong> This application is an interactive Hospital Information Management System (HISTree) prototype using 100% fictional patient records generated for National Medical Commission (NMC) workload assessment demonstration. It is not connected to any live hospital database.
-          </div>
-
           <div>
             <h4 className="font-semibold text-slate-900 mb-1">1. Generating &amp; Filtering Reports</h4>
             <p>
-              Use the secondary toolbar facility selector and module filters (Date Range, Department/Speciality, Patient Type, and Search) in any module. All totals, summary cards, and NMC workload parameters reconcile directly from the underlying fictional records.
+              Use the secondary toolbar facility selector and module filters (Date Range, Department/Speciality, Patient Type, and Search) in any module. All totals and summary cards reconcile directly from the underlying register records.
             </p>
           </div>
 

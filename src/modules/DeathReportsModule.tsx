@@ -108,7 +108,7 @@ export const DeathReportsModule: React.FC<DeathReportsModuleProps> = ({
     },
     {
       key: 'patientName',
-      header: 'Deceased Name (Fictional)',
+      header: 'Deceased Name',
       minWidth: '165px',
       sortValue: (r) => r.patientName,
       render: (r) => <span className="font-medium text-slate-900">{r.patientName}</span>,

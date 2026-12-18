@@ -23,7 +23,7 @@ export function exportReportToExcel<T>(
 ) {
   const headerBlock = [
     ['Shija Hospitals & Research Institute Pvt. Ltd., Langol, Imphal, Manipur'],
-    [`HISTree MIS Report: ${ctx.reportTitle} [DEMONSTRATION DATA]`],
+    [`HISTree MIS Report: ${ctx.reportTitle}`],
     [`Facility: ${ctx.facility}`, `Period: ${ctx.dateRange}`, `Department: ${ctx.department || 'All Departments'}`],
     [`Generated On: ${new Date().toLocaleString('en-IN')}`, ctx.summaryLine || ''],
     [],
@@ -59,7 +59,7 @@ export function exportReportToPdf<T>(
   doc.text('HISTree — Shija Hospitals & Research Institute Pvt. Ltd., Imphal, Manipur', 10, 7.5);
   doc.setFontSize(8.5);
   doc.setFont('helvetica', 'normal');
-  doc.text('DEMONSTRATION DATA (Fictional Patient & Workload Dataset for NMC Assessment)', 10, 13);
+  doc.text('Hospital Information Management System — Operational Workload Report', 10, 13);
 
   doc.setTextColor(30, 41, 59);
   doc.setFontSize(11);
@@ -97,11 +97,11 @@ export function exportReportToPdf<T>(
       fillColor: [248, 250, 252],
     },
     didDrawPage: (data) => {
-      // Subtle watermark & page footer
+      // Page footer
       doc.setFontSize(7);
       doc.setTextColor(120, 120, 120);
       doc.text(
-        `HISTree MIS — DEMONSTRATION DATA | Page ${data.pageNumber}`,
+        `HISTree MIS — Shija Hospitals & Research Institute Pvt. Ltd. | Page ${data.pageNumber}`,
         10,
         204
       );

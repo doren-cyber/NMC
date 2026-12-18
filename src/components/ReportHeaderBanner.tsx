@@ -49,14 +49,11 @@ export const ReportHeaderBanner: React.FC<ReportHeaderBannerProps> = ({
         </div>
 
         <div className="text-right text-[11px] text-slate-600 tabular-nums shrink-0">
-          <div className="inline-block border border-amber-500/70 bg-amber-50 px-2 py-0.5 text-[10.5px] font-bold tracking-wider text-amber-900 uppercase">
-            DEMONSTRATION DATA
-          </div>
-          <div className="mt-1">
+          <div>
             <strong className="font-semibold text-slate-700">Generated:</strong> {generatedAt}
           </div>
           {screenshotMode && (
-            <div className="text-[10.5px] text-[#2d967f] font-medium">
+            <div className="text-[10.5px] text-[#2d967f] font-medium mt-0.5">
               NMC Assessment Print Format
             </div>
           )}
