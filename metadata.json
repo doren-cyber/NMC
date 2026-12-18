@@ -1,0 +1,6 @@
+{
+  "name": "HISTree - Shija Hospitals NMC Workload Reporting",
+  "description": "Hospital Information Management System demonstration reporting console for Shija Hospitals & Research Institute Pvt. Ltd., Imphal, Manipur for NMC medical college workload assessment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
