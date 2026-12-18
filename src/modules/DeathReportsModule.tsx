@@ -234,14 +234,25 @@ export const DeathReportsModule: React.FC<DeathReportsModuleProps> = ({
               </tr>
             </thead>
             <tbody>
-              {summary.deptRows.map((d, idx) => (
-                <tr key={d.dept} className={`border-b border-slate-200 ${idx % 2 === 0 ? 'bg-white' : 'bg-[#f7fafb]'}`}>
-                  <td className="px-2.5 py-1 border-r border-slate-200 font-medium">{d.dept}</td>
-                  <td className="px-2.5 py-1 text-right font-mono-data border-r border-slate-200">{d.ipd}</td>
-                  <td className="px-2.5 py-1 text-right font-mono-data border-r border-slate-200">{d.opd}</td>
-                  <td className="px-2.5 py-1 text-right font-mono-data font-bold text-[#25806d]">{d.total}</td>
+              {summary.deptRows.length === 0 ? (
+                <tr className="border-b border-slate-200 bg-white">
+                  <td className="px-2.5 py-2 border-r border-slate-200 font-medium text-slate-600">
+                    {department === 'All' ? 'All Departments' : department}
+                  </td>
+                  <td className="px-2.5 py-2 text-right font-mono-data border-r border-slate-200">0</td>
+                  <td className="px-2.5 py-2 text-right font-mono-data border-r border-slate-200">0</td>
+                  <td className="px-2.5 py-2 text-right font-mono-data font-bold text-[#25806d]">0</td>
                 </tr>
-              ))}
+              ) : (
+                summary.deptRows.map((d, idx) => (
+                  <tr key={d.dept} className={`border-b border-slate-200 ${idx % 2 === 0 ? 'bg-white' : 'bg-[#f7fafb]'}`}>
+                    <td className="px-2.5 py-1 border-r border-slate-200 font-medium">{d.dept}</td>
+                    <td className="px-2.5 py-1 text-right font-mono-data border-r border-slate-200">{d.ipd}</td>
+                    <td className="px-2.5 py-1 text-right font-mono-data border-r border-slate-200">{d.opd}</td>
+                    <td className="px-2.5 py-1 text-right font-mono-data font-bold text-[#25806d]">{d.total}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

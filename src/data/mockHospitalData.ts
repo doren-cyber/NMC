@@ -1191,7 +1191,7 @@ export const LAB_RECORDS: LabRecord[] = (() => {
   return list;
 })();
 
-// 8. Blood Bank Records in Nov 2026 (including Gynaecologist obstetric/surgical transfusions + other depts)
+// 8. Blood Bank Records in Nov 2026 (74 units consumed in Obs & Gynae + other department & stock records)
 const BLOOD_COMPONENTS: BloodComponent[] = [
   'Packed Red Blood Cells',
   'Packed Red Blood Cells',
@@ -1205,40 +1205,63 @@ const BLOOD_GROUPS: BloodBankRecord['bloodGroup'][] = [
   'O+', 'A+', 'B+', 'AB+', 'O-', 'A-', 'B-', 'AB-',
 ];
 
-export const BLOOD_BANK_RECORDS: BloodBankRecord[] = Array.from({ length: 96 }, (_, idx) => {
-  const component = BLOOD_COMPONENTS[idx % BLOOD_COMPONENTS.length];
-  const date = NOV_2026_DATES[Math.floor((idx / 96) * NOV_2026_DATES.length)];
-  const isCollectionOnly = idx % 6 === 0;
-  const useGynae = !isCollectionOnly && idx % 3 === 0;
-  const adm = useGynae
-    ? GYNAE_ADULT_ADMISSIONS[(idx * 7) % GYNAE_ADULT_ADMISSIONS.length]
-    : OTHER_IPD_ADMISSIONS[(idx * 7) % OTHER_IPD_ADMISSIONS.length];
+export const BLOOD_BANK_RECORDS: BloodBankRecord[] = (() => {
+  const list: BloodBankRecord[] = [];
+  let seq = 1;
 
-  const unitsCollected = isCollectionOnly ? randInt(3, 6) : 1;
-  const unitsIssued = isCollectionOnly ? 0 : 1;
-  const unitsConsumed = isCollectionOnly ? 0 : 1;
+  // Exact 74 Obs & Gynae blood unit transfusions (74 units consumed incl. components)
+  for (let i = 0; i < 74; i++) {
+    const component = BLOOD_COMPONENTS[i % BLOOD_COMPONENTS.length];
+    const date = NOV_2026_DATES[Math.floor((i / 74) * NOV_2026_DATES.length)];
+    const adm = GYNAE_ADULT_ADMISSIONS[(i * 7 + 3) % GYNAE_ADULT_ADMISSIONS.length];
+    list.push({
+      transactionId: `BB-26-${pad(seq, 4)}`,
+      date,
+      facility: adm.facility,
+      component,
+      bloodGroup: pick(BLOOD_GROUPS),
+      unitsCollected: 1,
+      unitsIssued: 1,
+      unitsConsumed: 1,
+      uhid: adm.uhid,
+      ipno: adm.ipno,
+      department: 'Obs & Gynae',
+      issueType: adm.admissionType === 'Emergency' ? 'Emergency Issue' : 'Patient Crossmatch',
+    });
+    seq++;
+  }
 
-  return {
-    transactionId: `BB-26-${pad(idx + 1, 4)}`,
-    date,
-    facility: isCollectionOnly ? 'SHRI Main Teaching Hospital (Langol)' : adm.facility,
-    component,
-    bloodGroup: pick(BLOOD_GROUPS),
-    unitsCollected,
-    unitsIssued,
-    unitsConsumed,
-    uhid: isCollectionOnly ? null : adm.uhid,
-    ipno: isCollectionOnly ? null : adm.ipno,
-    department: isCollectionOnly ? 'Blood Bank & Transfusion Medicine' : adm.department,
-    issueType: isCollectionOnly
-      ? 'Stock Collection'
-      : adm.admissionType === 'Emergency'
-        ? 'Emergency Issue'
-        : 'Patient Crossmatch',
-  };
-});
+  // Additional stock collections & other hospital department transfusions
+  for (let i = 0; i < 48; i++) {
+    const component = BLOOD_COMPONENTS[i % BLOOD_COMPONENTS.length];
+    const date = NOV_2026_DATES[Math.floor((i / 48) * NOV_2026_DATES.length)];
+    const isCollectionOnly = i % 4 === 0;
+    const adm = OTHER_IPD_ADMISSIONS[(i * 9 + 2) % OTHER_IPD_ADMISSIONS.length];
+    list.push({
+      transactionId: `BB-26-${pad(seq, 4)}`,
+      date,
+      facility: isCollectionOnly ? 'SHRI Main Teaching Hospital (Langol)' : adm.facility,
+      component,
+      bloodGroup: pick(BLOOD_GROUPS),
+      unitsCollected: isCollectionOnly ? randInt(3, 6) : 1,
+      unitsIssued: isCollectionOnly ? 0 : 1,
+      unitsConsumed: isCollectionOnly ? 0 : 1,
+      uhid: isCollectionOnly ? null : adm.uhid,
+      ipno: isCollectionOnly ? null : adm.ipno,
+      department: isCollectionOnly ? 'Blood Bank & Transfusion Medicine' : adm.department,
+      issueType: isCollectionOnly
+        ? 'Stock Collection'
+        : adm.admissionType === 'Emergency'
+          ? 'Emergency Issue'
+          : 'Patient Crossmatch',
+    });
+    seq++;
+  }
 
-// 9. Mortality Records in Nov 2026 (including 1 Gynaecologist maternal/surgical case + 17 other dept cases)
+  return list;
+})();
+
+// 9. Mortality Records in Nov 2026 (0 deaths in Obs & Gynae; 17 cases across other hospital departments)
 const CAUSES_OF_DEATH = [
   'Acute Myocardial Infarction with Cardiogenic Shock',
   'Septic Shock Secondary to Severe Community-Acquired Pneumonia',
@@ -1250,12 +1273,9 @@ const CAUSES_OF_DEATH = [
   'Acute Respiratory Distress Syndrome (ARDS)',
 ];
 
-export const DEATH_RECORDS: DeathRecord[] = Array.from({ length: 18 }, (_, idx) => {
-  const isIpd = idx < 14;
-  const adm =
-    idx === 0
-      ? EXTRA_GYNAE_IPD_ADMISSIONS[120]
-      : OTHER_IPD_ADMISSIONS[(idx * 55 + 10) % OTHER_IPD_ADMISSIONS.length];
+export const DEATH_RECORDS: DeathRecord[] = Array.from({ length: 17 }, (_, idx) => {
+  const isIpd = idx < 13;
+  const adm = OTHER_IPD_ADMISSIONS[(idx * 55 + 10) % OTHER_IPD_ADMISSIONS.length];
   const dateOfDeath = isIpd
     ? adm.dischargeDate || adm.admissionDate
     : NOV_2026_DATES[Math.min(NOV_2026_DATES.length - 1, 3 + idx)];
@@ -1278,10 +1298,7 @@ export const DEATH_RECORDS: DeathRecord[] = Array.from({ length: 18 }, (_, idx) 
     department: isIpd ? adm.department : 'Emergency & Casualty',
     setting: isIpd ? 'IPD' : 'OPD',
     admissionNumber: isIpd ? adm.ipno : `OPD-CAS-26-${pad(idx + 1, 3)}`,
-    causeOfDeath:
-      idx === 0
-        ? 'Severe Postpartum Haemorrhage with DIC & Multi-Organ Failure'
-        : CAUSES_OF_DEATH[idx % CAUSES_OF_DEATH.length],
+    causeOfDeath: CAUSES_OF_DEATH[idx % CAUSES_OF_DEATH.length],
     mccdStatus: 'Issued',
   };
 });
