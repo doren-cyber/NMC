@@ -82,7 +82,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         matchesDept(s.department)
     );
     const del =
-      department === 'All' || department === 'Gynaecologist'
+      department === 'All' || department === 'Obs & Gynae'
         ? DELIVERIES.filter(
             (d) => inRange(d.deliveryDate, fromDate, toDate) && matchesFacility(d.facility, facility)
           )
@@ -165,13 +165,6 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
     recordsCount: string;
     description: string;
   }> = [
-    {
-      module: 'nmc-workload',
-      code: 'NMC-01',
-      name: 'NMC Consolidated Workload Summary',
-      recordsCount: '30 Parameters',
-      description: 'Monthly, Quarterly & Annual NMC assessment matrix with editable working days',
-    },
     {
       module: 'opd',
       code: 'OPD-02',
@@ -268,7 +261,7 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
         facility={facility}
         fromDate={fromDate}
         toDate={toDate}
-        department={department === 'All' ? 'All Departments (Consolidated)' : `${department} (Obs & Gynae Speciality)`}
+        department={department === 'All' ? 'All Departments (Consolidated)' : department}
         generatedAt={generatedAt}
       />
 

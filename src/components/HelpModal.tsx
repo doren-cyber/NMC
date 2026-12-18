@@ -44,9 +44,9 @@ export const HelpModal: React.FC<HelpModalProps> = ({ open, onClose }) => {
           </div>
 
           <div>
-            <h4 className="font-semibold text-slate-900 mb-1">2. NMC Workload Summary &amp; Working Days</h4>
+            <h4 className="font-semibold text-slate-900 mb-1">2. Department &amp; Register Reconciliation</h4>
             <p>
-              In the <strong>NMC Workload Reports</strong> module, you can select Monthly, Quarterly, Annual, or Custom Date Ranges and configure independent working days per department (OPD, Radiology, Haematology, Biochemistry, Microbiology, Histopathology, Cytopathology). Daily averages recalculate automatically to two decimal places.
+              Select a specific Speciality (such as <strong>Obs &amp; Gynae</strong>) or consolidated hospital view from the top toolbar. Each module—OPD, IPD, Admission, Discharge, Bed Occupancy, Surgery, Delivery, Laboratory, Radiology, Blood Bank, and Death Reports—filters and totals directly from the shared register records.
             </p>
           </div>
 

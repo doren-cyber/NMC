@@ -303,11 +303,11 @@ export const BedOccupancyModule: React.FC<BedOccupancyModuleProps> = ({
             <div>
               <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">Ward Scope</label>
               <select
-                value={department === 'Gynaecologist' ? 'Gynaecologist' : 'All'}
+                value={department === 'Obs & Gynae' ? 'Obs & Gynae' : 'All'}
                 onChange={(e) => onDepartmentChange(e.target.value)}
                 className="border border-slate-300 bg-white px-2 py-1 text-[11.5px]"
               >
-                <option value="Gynaecologist">Gynaecologist Wards (85 Beds)</option>
+                <option value="Obs & Gynae">Obs &amp; Gynae Wards (85 Beds)</option>
                 <option value="All">All Hospital Wards (540 Beds)</option>
               </select>
             </div>

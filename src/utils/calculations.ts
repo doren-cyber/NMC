@@ -236,9 +236,9 @@ export function computeNmcWorkloadSummary(
   const biochem = countLab('Biochemistry', workingDays.biochemistry);
   const micro = countLab('Microbiology', workingDays.microbiology);
 
-  // 24-28. Deliveries (Obs & Gynae / Gynaecologist)
+  // 24-28. Deliveries (Obs & Gynae)
   const delFiltered =
-    department === 'All' || department === 'Gynaecologist'
+    department === 'All' || department === 'Obs & Gynae'
       ? DELIVERIES.filter(
           (d) => inRange(d.deliveryDate, fromDate, toDate) && matchesFacility(d.facility, facility)
         )

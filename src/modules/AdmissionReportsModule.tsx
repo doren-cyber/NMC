@@ -455,7 +455,7 @@ export const AdmissionReportsModule: React.FC<AdmissionReportsModuleProps> = ({
                   type="button"
                   onClick={() => {
                     setPatientType('All');
-                    setSpeciality('Gynaecologist');
+                    setSpeciality('Obs & Gynae');
                     setSearchTerm('');
                     setSelectedGroupFilter('All');
                   }}

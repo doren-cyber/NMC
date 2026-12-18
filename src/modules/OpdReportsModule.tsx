@@ -352,7 +352,7 @@ export const OpdReportsModule: React.FC<OpdReportsModuleProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onDepartmentChange('Gynaecologist');
+                  onDepartmentChange('Obs & Gynae');
                   setDoctor('All');
                   setPatientType('All');
                   setConsultType('All');

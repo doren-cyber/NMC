@@ -10,8 +10,7 @@ export type ModuleId =
   | 'laboratory'
   | 'radiology'
   | 'blood-bank'
-  | 'death'
-  | 'nmc-workload';
+  | 'death';
 
 export type FacilityName =
   | 'All Facilities'

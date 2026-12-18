@@ -81,7 +81,7 @@ export const FACILITIES: Exclude<FacilityName, 'All Facilities'>[] = [
 ];
 
 export const DEPARTMENTS = [
-  'Gynaecologist',
+  'Obs & Gynae',
   'General Medicine',
   'General Surgery',
   'Paediatrics',
@@ -99,7 +99,7 @@ export const DEPARTMENTS = [
 ] as const;
 
 export const DEPARTMENT_FACILITY_MAP: Record<string, Exclude<FacilityName, 'All Facilities'>> = {
-  Gynaecologist: 'SHRI Maternal & Child Care Wing',
+  'Obs & Gynae': 'SHRI Maternal & Child Care Wing',
   'General Medicine': 'SHRI Main Teaching Hospital (Langol)',
   'General Surgery': 'SHRI Main Teaching Hospital (Langol)',
   Paediatrics: 'SHRI Maternal & Child Care Wing',
@@ -117,7 +117,7 @@ export const DEPARTMENT_FACILITY_MAP: Record<string, Exclude<FacilityName, 'All 
 };
 
 export const DOCTORS_BY_DEPT: Record<string, string[]> = {
-  Gynaecologist: [
+  'Obs & Gynae': [
     'Subodha Ningthoukhongjam',
     'Dhaneshwor Phijam',
     'L. Dipenty',
@@ -213,7 +213,7 @@ export const WARDS: WardConfig[] = [
     wardCode: 'OBS-06',
     wardName: 'General Surgery Ward/Gynae Ward',
     facility: 'SHRI Maternal & Child Care Wing',
-    department: 'Gynaecologist',
+    department: 'Obs & Gynae',
     bedCategory: 'General Ward',
     totalBeds: 55,
     baseOccupancyRate: 0.86,
@@ -222,7 +222,7 @@ export const WARDS: WardConfig[] = [
     wardCode: 'GYN-07',
     wardName: 'Gynae Ward',
     facility: 'SHRI Maternal & Child Care Wing',
-    department: 'Gynaecologist',
+    department: 'Obs & Gynae',
     bedCategory: 'General Ward',
     totalBeds: 30,
     baseOccupancyRate: 0.81,
@@ -410,7 +410,7 @@ export const GYNAE_FEMALE_PATIENTS: PatientMaster[] = Array.from({ length: 280 }
 // 1. OPD VISITS in Nov 2026:
 //    - Gynaecologist (Obs & Gynae): EXACTLY 1,770 OPD patients (PDF Item #1)
 //    - Other clinical departments: 1,980 realistic hospital OPD visits
-const OTHER_OPD_DEPTS = DEPARTMENTS.filter((d) => d !== 'Gynaecologist');
+const OTHER_OPD_DEPTS = DEPARTMENTS.filter((d) => d !== 'Obs & Gynae');
 
 function makeOpdVisit(
   idx: number,
@@ -459,11 +459,11 @@ function makeOpdVisit(
 }
 
 export const OPD_VISITS: OpdVisit[] = [
-  // Exact 1,770 Gynaecologist OPD visits
+  // Exact 1,770 Obs & Gynae OPD visits
   ...Array.from({ length: 1770 }, (_, idx) => {
     const patient = GYNAE_FEMALE_PATIENTS[(idx * 13 + randInt(0, 7)) % GYNAE_FEMALE_PATIENTS.length];
     const regDate = NOV_2026_DATES[Math.floor((idx / 1770) * NOV_2026_DATES.length)];
-    return makeOpdVisit(idx, 'Gynaecologist', patient, regDate);
+    return makeOpdVisit(idx, 'Obs & Gynae', patient, regDate);
   }),
   // Realistic OPD visits for remaining 14 departments
   ...Array.from({ length: 1980 }, (_, idx) => {
@@ -478,14 +478,14 @@ export const OPD_VISITS: OpdVisit[] = [
 ];
 
 // 2. IPD ADMISSIONS in Nov 2026:
-//    - Gynaecologist (Obs & Gynae): EXACTLY 1,705 IPD patients (PDF Item #2)
-//      = 63 exact CSV records (GYNAE_CSV_ADMISSIONS) + 1,642 additional Gynaecologist IPD records
+//    - Obs & Gynae: EXACTLY 1,705 IPD patients (PDF Item #2)
+//      = 63 exact CSV records (GYNAE_CSV_ADMISSIONS) + 1,642 additional Obs & Gynae IPD records
 //    - Other clinical departments: 960 realistic IPD admissions across remaining departments
 const OTHER_IPD_DEPTS = DEPARTMENTS.filter(
-  (d) => d !== 'Gynaecologist' && d !== 'Dermatology & Venereology'
+  (d) => d !== 'Obs & Gynae' && d !== 'Dermatology & Venereology'
 );
-const GYNAE_WARDS = WARDS.filter((w) => w.department === 'Gynaecologist');
-const OTHER_WARDS = WARDS.filter((w) => w.department !== 'Gynaecologist');
+const GYNAE_WARDS = WARDS.filter((w) => w.department === 'Obs & Gynae');
+const OTHER_WARDS = WARDS.filter((w) => w.department !== 'Obs & Gynae');
 const GYNAE_PACKAGES = [
   'Normal Delivery Package',
   'Caesarean Section (LSCS) Package',
@@ -516,9 +516,9 @@ const BILLING_CATEGORIES: IpdAdmission['billingCategory'][] = [
 
 const EXTRA_GYNAE_IPD_ADMISSIONS: IpdAdmission[] = Array.from({ length: 1642 }, (_, idx) => {
   const patient = GYNAE_FEMALE_PATIENTS[(idx * 9 + 3) % GYNAE_FEMALE_PATIENTS.length];
-  const dept = 'Gynaecologist';
+  const dept = 'Obs & Gynae';
   const facility: Exclude<FacilityName, 'All Facilities'> = 'SHRI Maternal & Child Care Wing';
-  const doctorName = DOCTORS_BY_DEPT.Gynaecologist[idx % DOCTORS_BY_DEPT.Gynaecologist.length];
+  const doctorName = DOCTORS_BY_DEPT['Obs & Gynae'][idx % DOCTORS_BY_DEPT['Obs & Gynae'].length];
   const ward = GYNAE_WARDS[idx % GYNAE_WARDS.length];
   const admissionDate = NOV_2026_DATES[Math.floor((idx / 1642) * NOV_2026_DATES.length)];
   const losDays = randInt(1, 5);
@@ -794,18 +794,18 @@ export const SURGERIES: SurgeryRecord[] = [
       age: linkedAdm.age,
       gender: 'Female' as const,
       facility: 'SHRI Maternal & Child Care Wing' as const,
-      department: 'Gynaecologist',
+      department: 'Obs & Gynae',
       procedureName: template.name,
       procedureCategory: template.category,
       majorMinor: 'Major' as const,
-      surgeon: linkedAdm.doctorName || pick(DOCTORS_BY_DEPT.Gynaecologist),
+      surgeon: linkedAdm.doctorName || pick(DOCTORS_BY_DEPT['Obs & Gynae']),
       anaesthetist: pick(ANAESTHETISTS),
       operationDate: opDate,
       operationTime: randomTime(8, 17),
       emergencyElective: rng() < 0.28 ? ('Emergency' as const) : ('Elective' as const),
     };
   }),
-  // Exact 228 Minor Gynaecologist Surgeries
+  // Exact 228 Minor Obs & Gynae Surgeries
   ...Array.from({ length: 228 }, (_, idx) => {
     const template = GYNAE_MINOR_PROCEDURES[idx % GYNAE_MINOR_PROCEDURES.length];
     const linkedAdm = GYNAE_ADULT_ADMISSIONS[(idx * 5 + 3) % GYNAE_ADULT_ADMISSIONS.length];
@@ -818,11 +818,11 @@ export const SURGERIES: SurgeryRecord[] = [
       age: linkedAdm.age,
       gender: 'Female' as const,
       facility: 'SHRI Maternal & Child Care Wing' as const,
-      department: 'Gynaecologist',
+      department: 'Obs & Gynae',
       procedureName: template.name,
       procedureCategory: template.category,
       majorMinor: 'Minor' as const,
-      surgeon: linkedAdm.doctorName || pick(DOCTORS_BY_DEPT.Gynaecologist),
+      surgeon: linkedAdm.doctorName || pick(DOCTORS_BY_DEPT['Obs & Gynae']),
       anaesthetist: rng() < 0.4 ? pick(ANAESTHETISTS) : 'Local / Sedation (Surgeon)',
       operationDate: opDate,
       operationTime: randomTime(8, 18),
@@ -903,7 +903,7 @@ export const DELIVERIES: DeliveryRecord[] = DELIVERY_QUOTA.map((deliveryType, id
     gestationalWeeks: randInt(37, 41),
     babyGender: rng() < 0.52 ? 'Male' : 'Female',
     birthWeightKg: Number((2.5 + rng() * 1.2).toFixed(2)),
-    obstetrician: adm.doctorName || pick(DOCTORS_BY_DEPT.Gynaecologist),
+    obstetrician: adm.doctorName || pick(DOCTORS_BY_DEPT['Obs & Gynae']),
     deliveryDate: delDate,
     deliveryTime: randomTime(0, 23),
   };
@@ -997,10 +997,10 @@ export const RADIOLOGY_RECORDS: RadiologyRecord[] = (() => {
         facility: 'SHRI Maternal & Child Care Wing',
         modality: spec.modality,
         investigation: pick(GYNAE_RADIOLOGY_TESTS[spec.modality]),
-        department: 'Gynaecologist',
+        department: 'Obs & Gynae',
         investigationDate: invDate,
         opdIpd: spec.opdIpd,
-        referringDoctor: pick(DOCTORS_BY_DEPT.Gynaecologist),
+        referringDoctor: pick(DOCTORS_BY_DEPT['Obs & Gynae']),
         status: rng() < 0.85 ? 'Verified' : 'Reported',
       });
       seq++;
@@ -1150,11 +1150,11 @@ export const LAB_RECORDS: LabRecord[] = (() => {
         facility: 'SHRI Maternal & Child Care Wing',
         labDepartment: spec.dept,
         investigationName: pick(GYNAE_LAB_TESTS[spec.dept]),
-        clinicalDepartment: 'Gynaecologist',
+        clinicalDepartment: 'Obs & Gynae',
         opdIpd: spec.opdIpd,
         sampleCollectionDate: sampleDate,
         reportDate,
-        referringDoctor: pick(DOCTORS_BY_DEPT.Gynaecologist),
+        referringDoctor: pick(DOCTORS_BY_DEPT['Obs & Gynae']),
         status: rng() < 0.88 ? 'Authorized' : 'Verified',
       });
       seq++;

@@ -463,7 +463,7 @@ export const SurgeryReportsModule: React.FC<SurgeryReportsModuleProps> = ({
                 type="button"
                 onClick={() => {
                   setMajorMinor('All');
-                  onDepartmentChange('Gynaecologist');
+                  onDepartmentChange('Obs & Gynae');
                   setSurgeon('All');
                   setAnaesthetist('All');
                   setCategory('All');

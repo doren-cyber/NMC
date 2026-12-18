@@ -7,7 +7,6 @@ import {
   Droplets,
   FileSpreadsheet,
   FileText,
-  FlaskConical,
   HelpCircle,
   LayoutDashboard,
   LogOut,
@@ -38,7 +37,6 @@ import { LaboratoryReportsModule } from './modules/LaboratoryReportsModule';
 import { RadiologyReportsModule } from './modules/RadiologyReportsModule';
 import { BloodBankModule } from './modules/BloodBankModule';
 import { DeathReportsModule } from './modules/DeathReportsModule';
-import { NmcWorkloadModule } from './modules/NmcWorkloadModule';
 
 interface NavItem {
   id: ModuleId;
@@ -60,14 +58,13 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'radiology', code: 'J', label: 'Radiology Reports', icon: Scan },
   { id: 'blood-bank', code: 'K', label: 'Blood Bank Reports', icon: Droplets },
   { id: 'death', code: 'L', label: 'Death Reports', icon: ShieldAlert },
-  { id: 'nmc-workload', code: 'M', label: 'NMC Workload Reports', icon: FlaskConical },
 ];
 
 export default function App() {
   const [activeModule, setActiveModule] = useState<ModuleId>('admission');
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
   const [facility, setFacility] = useState<FacilityName>('All Facilities');
-  const [department, setDepartment] = useState<string>('Gynaecologist');
+  const [department, setDepartment] = useState<string>('Obs & Gynae');
   const [fromDate, setFromDate] = useState<string>(DATA_START_DATE);
   const [toDate, setToDate] = useState<string>(DATA_END_DATE);
   const [clockText, setClockText] = useState<string>(() =>
@@ -207,8 +204,6 @@ export default function App() {
         return <BloodBankModule {...commonProps} />;
       case 'death':
         return <DeathReportsModule {...commonProps} />;
-      case 'nmc-workload':
-        return <NmcWorkloadModule {...commonProps} onNavigate={(mod) => setActiveModule(mod)} />;
     }
   };
 
@@ -292,9 +287,9 @@ export default function App() {
               onChange={(e) => setDepartment(e.target.value)}
               className="bg-[#2c384b] border border-slate-500/70 text-white px-2 py-0.5 text-[11px] focus:outline-none focus:border-[#4ec3aa]"
             >
-              <option value="Gynaecologist">Gynaecologist (Obs &amp; Gynae)</option>
+              <option value="Obs & Gynae">Obs &amp; Gynae</option>
               <option value="All">All Specialities (Hospital Consolidated)</option>
-              {DEPARTMENTS.filter((d) => d !== 'Gynaecologist').map((d) => (
+              {DEPARTMENTS.filter((d) => d !== 'Obs & Gynae').map((d) => (
                 <option key={d} value={d}>
                   {d}
                 </option>
