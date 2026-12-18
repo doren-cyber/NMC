@@ -216,7 +216,7 @@ export const SurgeryReportsModule: React.FC<SurgeryReportsModuleProps> = ({
     },
     {
       key: 'emergencyElective',
-      header: 'Emergency/Elective',
+      header: 'Elective',
       minWidth: '115px',
       sortValue: (r) => r.emergencyElective,
       render: (r) => (
@@ -242,7 +242,7 @@ export const SurgeryReportsModule: React.FC<SurgeryReportsModuleProps> = ({
       { header: 'Surgeon', accessor: (r) => r.surgeon },
       { header: 'Anaesthetist', accessor: (r) => r.anaesthetist },
       { header: 'Operation Date', accessor: (r) => `${r.operationDate} ${r.operationTime}` },
-      { header: 'Emergency/Elective', accessor: (r) => r.emergencyElective },
+      { header: 'Elective', accessor: (r) => r.emergencyElective },
     ];
     const titleLabel =
       majorMinor === 'Major'
@@ -255,7 +255,7 @@ export const SurgeryReportsModule: React.FC<SurgeryReportsModuleProps> = ({
       facility,
       dateRange: `${fromDate} to ${toDate}`,
       department: department === 'All' ? 'All Surgical Departments' : department,
-      summaryLine: `Total: ${counts.total} | Major: ${counts.major} | Minor: ${counts.minor} | Emergency: ${counts.emerg} | Elective: ${counts.elect}`,
+      summaryLine: `Total: ${counts.total} | Major: ${counts.major} | Minor: ${counts.minor} | Elective: ${counts.elect}`,
     };
     onRegisterExport({
       title: titleLabel,
@@ -305,7 +305,6 @@ export const SurgeryReportsModule: React.FC<SurgeryReportsModuleProps> = ({
           <span>Total Procedures: <strong className="font-mono-data text-slate-900">{counts.total}</strong></span>
           <span>Major: <strong className="font-mono-data text-[#25806d]">{counts.major}</strong></span>
           <span>Minor: <strong className="font-mono-data text-slate-800">{counts.minor}</strong></span>
-          <span>Emergency: <strong className="font-mono-data text-rose-700">{counts.emerg}</strong></span>
           <span>Elective: <strong className="font-mono-data">{counts.elect}</strong></span>
         </div>
 
@@ -414,7 +413,7 @@ export const SurgeryReportsModule: React.FC<SurgeryReportsModuleProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">Emergency / Elective</label>
+            <label className="block text-[11px] font-semibold text-slate-700 mb-0.5">Elective</label>
             <select
               value={urgency}
               onChange={(e) => setUrgency(e.target.value as 'All' | 'Emergency' | 'Elective')}
